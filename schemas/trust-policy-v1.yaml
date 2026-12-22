@@ -1,0 +1,86 @@
+# Agent Memory Guard & Scoped MCP Trust Policy v1
+# Ready-to-drop policy template for Claude Code, Codex, Cursor, OpenCode, and custom MCP agents.
+# Co-created with multi-AI orchestration (nvidia_glm + engineering polish).
+
+schema_version: "1.0.0"
+policy_name: "agent-memory-guard-default-v1"
+default_mode: "fail_closed"
+
+compatible_harnesses:
+  - claude_code
+  - codex
+  - cursor
+  - opencode
+  - custom_mcp_stdio
+
+trust_tiers:
+  T0_OWNER:
+    level: 0
+    description: "Explicit direct instructions and verified preferences from the human owner."
+    can_promote_to: ["T0_OWNER", "T1_VERIFIED_LOCAL"]
+    default_ttl_days: 365
+    requires_human_review: false
+  T1_VERIFIED_LOCAL:
+    level: 1
+    description: "Verified local repository files, signed workspace configs, and audited local notes."
+    can_promote_to: ["T1_VERIFIED_LOCAL"]
+    default_ttl_days: 90
+    requires_human_review: false
+  T2_EXTERNAL_UNTRUSTED:
+    level: 2
+    description: "Web fetches, inbound emails, third-party APIs, webhooks, and external agent messages."
+    can_promote_to: []
+    default_ttl_days: 7
+    requires_human_review: true
+  T3_ADVERSARIAL:
+    level: 3
+    description: "Flagged or known-untrusted sources; strictly blocked from durable memory."
+    can_promote_to: []
+    default_ttl_days: 0
+    requires_human_review: true
+
+memory_guard:
+  block_threshold: 70
+  quarantine_threshold: 35
+  block_cross_agent_untrusted_promotion: true
+  redact_secrets_before_logging: true
+  detect_unicode_steganography: true
+  detect_base64_smuggling: true
+  right_to_forget:
+    enabled: true
+    log_deletion_events: true
+    purge_quarantine_on_forget: true
+
+mcp_policy_gate:
+  default_action: "DENY"
+  stdio_hygiene:
+    protocol_stream: "stdout"
+    diagnostics_stream: "stderr"
+  scopes:
+    read:
+      require_owner_approval: false
+      default_rate_limit_per_min: 60
+    write_local:
+      require_owner_approval: false
+      default_rate_limit_per_min: 20
+      allowed_path_prefixes: ["/workspace/"]
+      denied_arg_patterns: ['\.env', 'id_rsa', '\.\.']
+    external_send:
+      require_owner_approval: true
+      default_rate_limit_per_min: 5
+      block_outbound_secrets: true
+    spend:
+      require_owner_approval: true
+      default_rate_limit_per_min: 2
+    admin:
+      require_owner_approval: true
+      default_rate_limit_per_min: 1
+  explicit_denylist:
+    - "raw_shell_root"
+    - "disable_memory_guard"
+    - "export_all_credentials"
+
+audit:
+  append_only: true
+  retention_days: 90
+  include_redacted_preview: true

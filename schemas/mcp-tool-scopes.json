@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/mcp-tool-scopes-v1.json",
+  "title": "Scoped MCP Tool Manifest Schema v1",
+  "description": "Strict schema and example manifest for scoped MCP tool-call policy gating.",
+  "type": "object",
+  "required": [
+    "manifest_version",
+    "default_action",
+    "tools"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "manifest_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "default_action": {
+      "type": "string",
+      "enum": [
+        "DENY"
+      ]
+    },
+    "denylist": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "tools": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "tool_name",
+          "scope",
+          "max_calls_per_minute",
+          "require_owner_approval"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "tool_name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{1,63}$"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "read",
+              "write_local",
+              "external_send",
+              "spend",
+              "admin"
+            ]
+          },
+          "max_calls_per_minute": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 600
+          },
+          "require_owner_approval": {
+            "type": "boolean"
+          },
+          "allowed_path_prefixes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "denied_arg_patterns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "example_manifest": {
+    "manifest_version": "1.0.0",
+    "default_action": "DENY",
+    "denylist": [
+      "raw_shell_root",
+      "export_all_credentials"
+    ],
+    "tools": [
+      {
+        "tool_name": "workspace_read",
+        "scope": "read",
+        "max_calls_per_minute": 60,
+        "require_owner_approval": false,
+        "allowed_path_prefixes": [
+          "/workspace/"
+        ],
+        "description": "Read-only access to local workspace files"
+      },
+      {
+        "tool_name": "workspace_write",
+        "scope": "write_local",
+        "max_calls_per_minute": 20,
+        "require_owner_approval": false,
+        "allowed_path_prefixes": [
+          "/workspace/"
+        ],
+        "denied_arg_patterns": [
+          "\\.env",
+          "id_rsa"
+        ],
+        "description": "Scoped local file writes inside /workspace/"
+      },
+      {
+        "tool_name": "send_email",
+        "scope": "external_send",
+        "max_calls_per_minute": 5,
+        "require_owner_approval": true,
+        "description": "Send external email; always requires explicit owner approval"
+      },
+      {
+        "tool_name": "slack_post_message",
+        "scope": "external_send",
+        "max_calls_per_minute": 10,
+        "require_owner_approval": true,
+        "description": "Post message to external Slack channel; requires owner approval"
+      },
+      {
+        "tool_name": "purchase_order",
+        "scope": "spend",
+        "max_calls_per_minute": 2,
+        "require_owner_approval": true,
+        "description": "Financial spend action; requires single-use owner approval token"
+      },
+      {
+        "tool_name": "policy_admin_update",
+        "scope": "admin",
+        "max_calls_per_minute": 1,
+        "require_owner_approval": true,
+        "description": "Modify security policy; requires explicit owner approval"
+      }
+    ]
+  }
+}

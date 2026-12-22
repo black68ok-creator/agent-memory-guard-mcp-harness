@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1220"/>
+      <stop offset="55%" stop-color="#111C33"/>
+      <stop offset="100%" stop-color="#0D2238"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.08"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="720" fill="url(#bg)"/>
+
+  <!-- Subtle Grid -->
+  <g stroke="#1E293B" stroke-width="1" opacity="0.55">
+    <line x1="0" y1="120" x2="1280" y2="120"/>
+    <line x1="0" y1="240" x2="1280" y2="240"/>
+    <line x1="0" y1="360" x2="1280" y2="360"/>
+    <line x1="0" y1="480" x2="1280" y2="480"/>
+    <line x1="0" y1="600" x2="1280" y2="600"/>
+    <line x1="160" y1="0" x2="160" y2="720"/>
+    <line x1="320" y1="0" x2="320" y2="720"/>
+    <line x1="480" y1="0" x2="480" y2="720"/>
+    <line x1="640" y1="0" x2="640" y2="720"/>
+    <line x1="800" y1="0" x2="800" y2="720"/>
+    <line x1="960" y1="0" x2="960" y2="720"/>
+    <line x1="1120" y1="0" x2="1120" y2="720"/>
+  </g>
+
+  <!-- Top Accent Bar -->
+  <rect x="0" y="0" width="1280" height="8" fill="url(#accent)"/>
+
+  <!-- Top Badge -->
+  <rect x="80" y="68" width="370" height="40" rx="20" fill="#0F2942" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="265" y="94" fill="#7DD3FC" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="1.2">ZERO-DEPENDENCY PYTHON 3.10+ · MIT</text>
+
+  <!-- Main Title -->
+  <text x="80" y="190" fill="#F8FAFC" font-family="DejaVu Sans, Arial, sans-serif" font-size="54" font-weight="800">Agent Memory Guard</text>
+  <text x="80" y="258" fill="url(#accent)" font-family="DejaVu Sans, Arial, sans-serif" font-size="50" font-weight="800">&amp; Scoped MCP Trust Harness v1</text>
+
+  <!-- Subtitle -->
+  <text x="80" y="316" fill="#CBD5E1" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="400">Provenance-Gated Memory · Fail-Closed MCP Policy Gate · 28 Red-Team Cases</text>
+  <text x="80" y="352" fill="#94A3B8" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="400">AI 에이전트 기억 보안·권한 가드레일 &amp; MCP 신뢰 하네스 v1 (한·영 가이드 포함)</text>
+
+  <!-- Feature Cards -->
+  <g transform="translate(80, 410)">
+    <rect x="0" y="0" width="250" height="170" rx="14" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+    <text x="22" y="42" fill="#38BDF8" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700">01. MEMORY GUARD</text>
+    <text x="22" y="76" fill="#E2E8F0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15">T0–T3 Trust Tiers</text>
+    <text x="22" y="102" fill="#CBD5E1" font-family="DejaVu Sans, Arial, sans-serif" font-size="14">Prompt Injection &amp; B64</text>
+    <text x="22" y="126" fill="#CBD5E1" font-family="DejaVu Sans, Arial, sans-serif" font-size="14">Secret/PII Blocking</text>
+    <text x="22" y="150" fill="#94A3B8" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">TTL + Right-to-Forget</text>
+
+    <rect x="275" y="0" width="250" height="170" rx="14" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+    <text x="297" y="42" fill="#34D399" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700">02. SCOPED MCP</text>
+    <text x="297" y="76" fill="#E2E8F0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15">Fail-Closed Gate</text>
+    <text x="297" y="102" fill="#CBD5E1" font-family="DejaVu Sans, Arial, sans-serif" font-size="14">5 Least-Privilege Scopes</text>
+    <text x="297" y="126" fill="#CBD5E1" font-family="DejaVu Sans, Arial, sans-serif" font-size="14">Owner Approval Tokens</text>
+    <text x="297" y="150" fill="#94A3B8" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">JSON-RPC 2.0 Stdio</text>
+
+    <rect x="550" y="0" width="250" height="170" rx="14" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+    <text x="572" y="42" fill="#A78BFA" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700">03. BENCHMARK</text>
+    <text x="572" y="76" fill="#E2E8F0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15">28 Red-Team Cases</text>
+    <text x="572" y="102" fill="#CBD5E1" font-family="DejaVu Sans, Arial, sans-serif" font-size="14">YAML &amp; JSON Schemas</text>
+    <text x="572" y="126" fill="#CBD5E1" font-family="DejaVu Sans, Arial, sans-serif" font-size="14">Pytest Verified 100%</text>
+    <text x="572" y="150" fill="#94A3B8" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">Claude·Cursor·Codex</text>
+  </g>
+
+  <!-- Right-Side Security Shield Graphic -->
+  <g transform="translate(965, 195)">
+    <path d="M120 10 L220 50 L220 165 C220 245 170 305 120 330 C70 305 20 245 20 165 L20 50 Z" fill="url(#shieldGrad)" stroke="#38BDF8" stroke-width="3"/>
+    <path d="M120 42 L192 71 L192 160 C192 222 155 268 120 288 C85 268 48 222 48 160 L48 71 Z" fill="#0B1220" stroke="#34D399" stroke-width="2" opacity="0.9"/>
+    <polyline points="84,168 110,194 160,136" fill="none" stroke="#34D399" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="120" y="372" fill="#7DD3FC" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">FAIL-CLOSED VERIFIED</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="80" y="665" fill="#64748B" font-family="DejaVu Sans, Arial, sans-serif" font-size="16">24h Creative Factory · Creation #5 · Compatible with Claude Code, Codex, Cursor, OpenCode &amp; Custom MCP</text>
+</svg>
