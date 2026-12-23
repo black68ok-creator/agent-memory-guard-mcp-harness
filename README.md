@@ -77,5 +77,6 @@ All production runtime modules in `harness/` rely **exclusively on the Python 3.
 
 ## Full Kit & Store
 
-- **Full Downloadable Kit (ZIP + Bilingual Guides + Cover + Sales/Ops Templates)**: Available on Gumroad (`$17 USD / 23,000 KRW`) — [apricotgeranium.gumroad.com](https://apricotgeranium.gumroad.com)
+- **Full Downloadable Kit (ZIP + Bilingual Guides + Cover + Sales/Ops Templates)**: Available on Gumroad (`$17 USD / 23,000 KRW`) — **[Agent Memory Guard & Scoped MCP Trust Harness v1](https://apricotgeranium.gumroad.com/l/qoscaq)**
+- **All products / 전체 상품**: [apricotgeranium.gumroad.com](https://apricotgeranium.gumroad.com)
 - **License**: MIT — free to use, adapt, and embed in personal or commercial agent workflows.
