@@ -1,6 +1,22 @@
 # Agent Memory Guard & Scoped MCP Trust Harness v1
 ### AI 에이전트 기억 보안·권한 가드레일 & MCP 신뢰 하네스 v1
 
+
+<!-- growth-hook-20261227 -->
+> **A poisoned note in agent memory can survive into the next session.** If the agent also holds MCP tools, that note can become an external send.
+>
+> **에이전트 기억에 남은 오염된 문장은 다음 세션까지 이어질 수 있습니다.** MCP 도구까지 쥐고 있으면 그 문장이 외부 전송으로 이어질 수 있습니다.
+
+**Try the public harness first / 공개 코드로 먼저 확인:**
+
+```bash
+python3 -m harness.memory_guard --demo
+python3 -m harness.memory_guard --eval benchmarks/redteam_cases.json
+```
+
+- **Full kit ($17) / 전체 키트:** [Agent Memory Guard & Scoped MCP Trust Harness v1](https://apricotgeranium.gumroad.com/l/qoscaq)
+- **Free starter ($0) / 무료 스타터:** [Free AI Agent Quickstart Pack v1](https://apricotgeranium.gumroad.com/l/gdzrd) — 12 prompts, a 15-point MCP safety checklist, and a trading guardrail cheat sheet.
+
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-zero%20(Python%203.10%2B%20stdlib)-brightgreen)](#zero-dependency-guarantee)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
